@@ -1,4 +1,6 @@
-# Ajan Odası
+# AgentRoom
+
+*(Ajan Odası)*
 
 Kodlama işlerini **ücretsiz yapay zekâ ajanlarına** yaptıran, bilgisayarında çalışan küçük bir panel.
 Bir iş yazarsın; ücretsiz bir karar modeli işi parçalara böler ve her parçaya bir ajan seçer.
@@ -29,14 +31,14 @@ Her aracı bir kez kendi komut satırında açıp giriş yapman gerekir.
 ## Kurulum ve çalıştırma
 
 ```bash
-git clone https://github.com/wj-sidiss/agent-isleri.git
-cd agent-isleri
+git clone https://github.com/wj-sidiss/agent-room.git
+cd agent-room
 node server.js
 ```
 
 Ya da `baslat.bat` dosyasına çift tıkla. Sonra tarayıcıda aç:
 
-- **http://127.0.0.1:4545/oda** — Ajan Odası: yeni iş, plan onayı, iş akışı, ajanların canlı kaydı
+- **http://127.0.0.1:4545/oda** — AgentRoom: yeni iş, plan onayı, iş akışı, ajanların canlı kaydı
 - **http://127.0.0.1:4545** — Tek görev paneli
 
 ## Komut satırından

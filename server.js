@@ -1,4 +1,4 @@
-// Agent İşleri / Ajan Odası — ücretsiz bir karar modeli isteği alt görevlere böler ve agent seçer (sahip onaylar),
+// AgentRoom (Ajan Odası) — ücretsiz bir karar modeli isteği alt görevlere böler ve agent seçer (sahip onaylar),
 // işi ücretsiz agent'lar yapar (aynı anda, her agent kendi görevinde),
 // Codex denetler ve gerekeni düzeltir (ChatGPT aboneliği), Claude en sonda kalite kontrolüne bakar.
 // Bağımlılık yok: sadece Node.js. Çalıştır: node server.js
