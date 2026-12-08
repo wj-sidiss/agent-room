@@ -60,6 +60,19 @@ Ya da `baslat.bat` dosyasına çift tıkla. Sonra tarayıcıda aç:
 .\gorev-gonder.ps1 -Durum <gorevId>
 ```
 
+## Ajanlara verilen yardımcı kaynaklar
+
+Her görev istemine `kaynaklar/` klasöründeki dört araç eklenir. Ajan gerekirse kullanır; hiçbiri kurulum ya da anahtar istemez.
+
+| Araç | Ne yapar | Kaynak |
+|---|---|---|
+| `kaynaklar/humanizer/SKILL.md` | Metindeki yapay zekâ kalıplarını ("X değil Y", tek satırlık kapanış, zorlama üçlü) temizleme kuralları | [humanizer](https://github.com/blader/humanizer), MIT, değiştirilmeden |
+| `node kaynaklar/tasarim-md.js <marka> <klasör>` | 130+ markanın tasarım dilini (DESIGN.md) indirir; `--liste` | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), MIT |
+| `node kaynaklar/belge-oku.js <dosya>` | PDF, Word, Excel, PowerPoint → Markdown | [MarkItDown](https://github.com/microsoft/markitdown), MIT; depoda yok, `markitdown` ya da `uvx` varsa çağrılır |
+| `node kaynaklar/dokuman.js <kütüphane> "<soru>"` | Kütüphanenin güncel dokümanı (eski/uydurma API yazılmasın) | [Context7](https://github.com/upstash/context7), MIT; anahtarsız REST API |
+
+Yalnızca metin üreten ajana (Ollama) yalnızca yazım kuralı gider. Bu dört dosya [Otopilot](https://github.com/wj-sidiss/otopilot)'ta `araclar/` altında da aynıdır.
+
 ## Dikkat
 
 - Ajanlar çalışma klasöründe **onay sormadan dosya yazar**. Önemli projelerde işe başlamadan önce git ile commit al.
@@ -69,7 +82,7 @@ Ya da `baslat.bat` dosyasına çift tıkla. Sonra tarayıcıda aç:
 ## Test
 
 ```bash
-node --test planlayici.test.js
+node --test planlayici.test.js kaynaklar/kaynaklar.test.js
 ```
 
 ## Lisans

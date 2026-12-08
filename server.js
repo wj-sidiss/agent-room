@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { planIstemi, jsonCikar, planDogrula, tekGorevPlan } = require('./planlayici');
+const { kaynakNotu } = require('./kaynaklar/istem');
 
 const PORT = 4545;
 const ROOT = __dirname;
@@ -142,9 +143,10 @@ function slug(s) {
   return s.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40) || 'gorev';
 }
 
-function buildPrompt(task, isHandoff) {
+function buildPrompt(task, isHandoff, agent) {
   let p = task.text;
   p += `\n\n---\nÇalışma klasörün: ${task.workdir}\nOluşturduğun dosyaları bu klasöre kaydet. İşin bitince ne yaptığını Türkçe ve kısa özetle.`;
+  p += kaynakNotu({ metinSadece: !!(agent && agent.textOnly) });
   if (isHandoff) {
     p += `\n\nNOT: Bu görev üzerinde başka bir agent çalışıyordu ama yarıda kaldı (kota bitti ya da hata verdi). ` +
       `Önce klasördeki mevcut dosyalara bak, yapılmış olanı tekrar yapma, kaldığı yerden devam et.\n` +
@@ -181,7 +183,7 @@ function start(task, agent) {
   fs.mkdirSync(task.workdir, { recursive: true });
   save();
 
-  let prompt = buildPrompt(task, isHandoff);
+  let prompt = buildPrompt(task, isHandoff, agent);
   if (agent.textOnly) prompt += '\n\nNOT: Dosya oluşturamıyorsun. İstenen içeriği doğrudan cevap olarak yaz; cevabın otomatik olarak kaydedilecek.';
   const args = agent.args(prompt, task);
   const child = spawn(agent.entry, args, {
