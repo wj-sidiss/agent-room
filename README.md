@@ -20,10 +20,12 @@ Sen planı onaylarsın, ajanlar aynı anda çalışır, sonra Codex denetler, en
 |---|---|---|
 | [Node.js](https://nodejs.org) 20+ | Paneli çalıştırır | Ücretsiz |
 | [Antigravity CLI](https://antigravity.google) (`agy`) | En güçlü ücretsiz kodlayıcı | Google hesabıyla ücretsiz plan |
-| [OpenCode](https://opencode.ai) (`npm i -g opencode-ai`) | GLM ve DeepSeek ücretsiz modelleri, karar modeli | Ücretsiz modeller |
+| [OpenCode](https://opencode.ai) (`npm i -g opencode-ai`) | 11 ücretsiz model (MiMo, DeepSeek, Nemotron, SubQ, HY4 ve diğerleri), karar modeli | Ücretsiz modeller |
 | [Ollama](https://ollama.com) + `ollama pull qwen2.5-coder:7b` | Yerel, sınırsız; yalnızca metin üretir | Ücretsiz |
 | Codex (ChatGPT masaüstü uygulaması) | Denetim aşaması | ChatGPT aboneliği |
 | [Claude Code](https://claude.com/claude-code) (`npm i -g @anthropic-ai/claude-code`) | Son kontrol | Claude aboneliği |
+
+Odada toplam 13 ücretsiz işçi var: Antigravity, OpenCode'un 11 anahtarsız ücretsiz modeli ve yerel Ollama. Ücretsiz modellerin listesi zamanla değişir; açılmayan model atlanır, iş sıradakine geçer.
 
 Hepsi zorunlu değil. Kurulu olmayan ajan panelde "kurulu değil" görünür ve atlanır.
 Her aracı bir kez kendi komut satırında açıp giriş yapman gerekir.

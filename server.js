@@ -58,9 +58,9 @@ const AGENTS = [
   {
     id: 'opencode-glm',
     name: 'OpenCode',
-    model: 'GLM 5.3 Flash',
+    model: 'MiMo V2.6 Flash',
     entry: OPENCODE,
-    args: (prompt, t) => ['run', prompt, '-m', 'opencode/glm-5.3-flash-free', '--auto', '--dir', t.workdir],
+    args: (prompt, t) => ['run', prompt, '-m', 'opencode/mimo-v2.6-flash-free', '--auto', '--dir', t.workdir],
   },
   {
     id: 'opencode-deepseek',
@@ -69,6 +69,24 @@ const AGENTS = [
     entry: OPENCODE,
     args: (prompt, t) => ['run', prompt, '-m', 'opencode/deepseek-v4.1-flash-free', '--auto', '--dir', t.workdir],
   },
+  // OpenCode'un anahtarsız ücretsiz modelleri (6 Ara 2026'da tek tek denendi: dosya yazıp testi geçtiler).
+  ...[
+    ['nemotron-3.5-lightning-free', 'Nemotron 3.5 Lightning'],
+    ['nemotron-3.5-super-vl-free', 'Nemotron 3.5 Super VL'],
+    ['subq-savant-1.4-free', 'SubQ Savant 1.4'],
+    ['hy4-flash-free', 'HY4 Flash'],
+    ['tinsel-alpha-free', 'Tinsel Alpha'],
+    ['flint-40b-free', 'Flint 40B'],
+    ['iceman-free', 'Iceman'],
+    ['seaglass-alpha-free', 'Seaglass Alpha'],
+    ['tidepool-alpha-free', 'Tidepool Alpha'], // 6 Ara'da "Model is unavailable" verdi; açılınca kendiliğinden devreye girer
+  ].map(([m, ad]) => ({
+    id: 'opencode-' + m.replace(/-free$/, ''),
+    name: 'OpenCode',
+    model: ad,
+    entry: OPENCODE,
+    args: (prompt, t) => ['run', prompt, '-m', 'opencode/' + m, '--auto', '--dir', t.workdir],
+  })),
   {
     // Yerel ve sınırsız ama dosya yazamaz: sadece metin cevap verir, cevap sonuç dosyasına kaydedilir.
     id: 'ollama',
@@ -344,7 +362,7 @@ function claudeBaslat(job) {
 // Model yalnızca plan yazar: boş bir klasörde, dosya yazma izni (--auto) olmadan çalışır. Plan, sahibin onayına kadar bekler.
 const PLANLAYICILAR = [
   { id: 'opencode-deepseek', ad: 'OpenCode · DeepSeek V4.1 Flash', entry: OPENCODE, args: (istem, dir) => ['run', istem, '-m', 'opencode/deepseek-v4.1-flash-free', '--dir', dir] },
-  { id: 'opencode-glm', ad: 'OpenCode · GLM 5.3 Flash', entry: OPENCODE, args: (istem, dir) => ['run', istem, '-m', 'opencode/glm-5.3-flash-free', '--dir', dir] },
+  { id: 'opencode-glm', ad: 'OpenCode · MiMo V2.6 Flash', entry: OPENCODE, args: (istem, dir) => ['run', istem, '-m', 'opencode/mimo-v2.6-flash-free', '--dir', dir] },
   { id: 'ollama', ad: 'Ollama · Qwen2.5 Coder 7B (yerel)', entry: OLLAMA, args: () => ['run', OLLAMA_MODEL], stdinIstem: true },
 ];
 
